@@ -139,6 +139,16 @@ hard-pinned to Sonnet regardless. Do **not** let the child inherit a cheap orche
 silently drops every sprint's planning to Sonnet. Want it cheaper still? Ask for Sonnet planning in the
 children too, as an explicit quality/cost trade.
 
+### Run sprints in parallel waves — `/sprint-dispatch`
+
+`/sprint-dispatch [version] [sprint…]` is the parallel sibling of `/sdlc:run-all`. It reads the dependency
+graph in `.sdlc/<version>/sprints.md`, builds waves (sprints that don't share files or ID ranges run side by
+side, repo-wide refactors run alone), scores each sprint's difficulty to pick **Opus or Sonnet** for its
+child session, and checks in on a schedule (`send_later`). A sprint counts as done only once git shows it
+merged on `origin/main`; only then does the next wave open. Questions for the project owner are collected
+into one numbered list. Default cap: 3 concurrent sessions, at most 2 on Opus. Needs the
+`claude-code-remote` child-session tools.
+
 `/sdlc:status` shows progress at any time. `/sdlc:replan` updates the sprint when business logic changes mid-flight without losing state.
 
 ---
@@ -201,6 +211,7 @@ The plugin writes everything to the `.sdlc/` directory in your project (committa
 | Skill | `system-design` | Output standard for the design phase |
 | Skill | `task-breakdown` | How to break down tasks correctly without missing AC |
 | Skill | `failure-ladder` | The single retry/escalation ladder (5 Sonnet rounds + 1 Opus round) shared by implement, test and QA fix loops |
+| Skill | `sprint-dispatch` | Dispatches several sprints of a version to child sessions — parallel waves from `Depends on` under a concurrency cap, Opus/Sonnet picked per sprint by a difficulty score, scheduled check-ins, merge verified in git before the next sprint opens |
 | Skill | `codex-dispatch` | Optional Codex CLI offload for `Difficulty: normal` batches (loaded only when you opt in) |
 | Skill | `test-strategy` | Test decision table by feature type |
 | Skill | `design-fidelity` | Compares UI against DESIGN.md: tokens, contrast, responsive, dark/light |
